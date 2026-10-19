@@ -1,0 +1,22 @@
+diff --git a/node_modules/react-native/Libraries/Renderer/shims/ReactNativeViewConfigRegistry.js b/node_modules/react-native/Libraries/Renderer/shims/ReactNativeViewConfigRegistry.js
+index d1da444..4760b40 100644
+--- a/node_modules/react-native/Libraries/Renderer/shims/ReactNativeViewConfigRegistry.js
++++ b/node_modules/react-native/Libraries/Renderer/shims/ReactNativeViewConfigRegistry.js
+@@ -73,11 +73,12 @@ function processEventTypes(viewConfig: ViewConfig): void {
+  * The callback is deferred until the view is actually rendered.
+  */
+ export function register(name: string, callback: () => ViewConfig): string {
+-  invariant(
+-    !viewConfigCallbacks.has(name),
+-    'Tried to register two views with the same name %s',
+-    name,
+-  );
++  // Allow duplicate registration — New Architecture interop layer registers
++  // native components from the native side, and some libraries (e.g. lottie)
++  // also register via codegenNativeComponent from JS. First registration wins.
++  if (viewConfigCallbacks.has(name)) {
++    return name;
++  }
+   invariant(
+     typeof callback === 'function',
+     'View config getter callback for component `%s` must be a function (received `%s`)',

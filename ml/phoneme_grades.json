@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "generated_at": "2026-05-06T19:39:58.657172+00:00",
+    "reference": "Topbaş, S. (2005). Phonological acquisition of Turkish children. Seminars in Speech and Language, 26(4), 213–221.",
+    "model_used": false,
+    "model_weight": 0.0,
+    "status": "PENDING_CLINICAL_REVIEW",
+    "note": "Grades are derived from published acquisition norms. Clinical lead must review and approve before merging."
+  },
+  "phonemes": [
+    {
+      "phoneme": "M",
+      "ipa": "/m/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 24,
+      "recommended_chapter_tier": 1,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.0,
+      "blended_score": 0.0,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "P",
+      "ipa": "/p/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 24,
+      "recommended_chapter_tier": 1,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.0,
+      "blended_score": 0.0,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "B",
+      "ipa": "/b/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 24,
+      "recommended_chapter_tier": 1,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.0,
+      "blended_score": 0.0,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "N",
+      "ipa": "/n/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 24,
+      "recommended_chapter_tier": 1,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.0,
+      "blended_score": 0.0,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "T",
+      "ipa": "/t/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 27,
+      "recommended_chapter_tier": 2,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.0625,
+      "blended_score": 0.0625,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "D",
+      "ipa": "/d/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 27,
+      "recommended_chapter_tier": 2,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.0625,
+      "blended_score": 0.0625,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "K",
+      "ipa": "/k/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 30,
+      "recommended_chapter_tier": 2,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.125,
+      "blended_score": 0.125,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "G",
+      "ipa": "/ɡ/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 30,
+      "recommended_chapter_tier": 2,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.125,
+      "blended_score": 0.125,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "H",
+      "ipa": "/h/",
+      "difficulty": 1,
+      "typical_acquisition_age_months": 30,
+      "recommended_chapter_tier": 3,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.125,
+      "blended_score": 0.125,
+      "in_app_curriculum": false
+    },
+    {
+      "phoneme": "F",
+      "ipa": "/f/",
+      "difficulty": 2,
+      "typical_acquisition_age_months": 36,
+      "recommended_chapter_tier": 3,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.25,
+      "blended_score": 0.25,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "V",
+      "ipa": "/v/",
+      "difficulty": 2,
+      "typical_acquisition_age_months": 36,
+      "recommended_chapter_tier": 3,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.25,
+      "blended_score": 0.25,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "Y",
+      "ipa": "/j/",
+      "difficulty": 2,
+      "typical_acquisition_age_months": 36,
+      "recommended_chapter_tier": 3,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.25,
+      "blended_score": 0.25,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "L",
+      "ipa": "/l/",
+      "difficulty": 2,
+      "typical_acquisition_age_months": 36,
+      "recommended_chapter_tier": 4,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.25,
+      "blended_score": 0.25,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "S",
+      "ipa": "/s/",
+      "difficulty": 3,
+      "typical_acquisition_age_months": 48,
+      "recommended_chapter_tier": 4,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.5,
+      "blended_score": 0.5,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "Z",
+      "ipa": "/z/",
+      "difficulty": 3,
+      "typical_acquisition_age_months": 48,
+      "recommended_chapter_tier": 4,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.5,
+      "blended_score": 0.5,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "Ş",
+      "ipa": "/ʃ/",
+      "difficulty": 4,
+      "typical_acquisition_age_months": 54,
+      "recommended_chapter_tier": 4,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.625,
+      "blended_score": 0.625,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "Ç",
+      "ipa": "/tʃ/",
+      "difficulty": 4,
+      "typical_acquisition_age_months": 54,
+      "recommended_chapter_tier": 5,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.625,
+      "blended_score": 0.625,
+      "in_app_curriculum": true
+    },
+    {
+      "phoneme": "C",
+      "ipa": "/dʒ/",
+      "difficulty": 4,
+      "typical_acquisition_age_months": 60,
+      "recommended_chapter_tier": 5,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.75,
+      "blended_score": 0.75,
+      "in_app_curriculum": false
+    },
+    {
+      "phoneme": "J",
+      "ipa": "/ʒ/",
+      "difficulty": 5,
+      "typical_acquisition_age_months": 66,
+      "recommended_chapter_tier": 5,
+      "model_error_rate": null,
+      "norm_difficulty_score": 0.875,
+      "blended_score": 0.875,
+      "in_app_curriculum": false
+    },
+    {
+      "phoneme": "R",
+      "ipa": "/r/",
+      "difficulty": 5,
+      "typical_acquisition_age_months": 72,
+      "recommended_chapter_tier": 5,
+      "model_error_rate": null,
+      "norm_difficulty_score": 1.0,
+      "blended_score": 1.0,
+      "in_app_curriculum": true
+    }
+  ]
+}

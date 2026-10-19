@@ -1,0 +1,15 @@
+services:
+  speech-api:
+    build: ./services/speech-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      ALIGNER: ctc
+      SCORER: gop
+      MODEL_CACHE: /model_cache
+    volumes:
+      - model_cache:/model_cache
+
+volumes:
+  model_cache:

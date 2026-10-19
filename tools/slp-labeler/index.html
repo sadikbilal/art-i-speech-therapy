@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art-İ SLP Etiketleme Aracı</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:  #22c55e;
+    --yellow: #f59e0b;
+    --red:    #ef4444;
+    --blue:   #3b82f6;
+    --gray:   #6b7280;
+    --light:  #f3f4f6;
+    --border: #e5e7eb;
+    --text:   #111827;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f9fafb;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .screen { display: none; width: 100%; max-width: 680px; padding: 24px; }
+  .screen.active { display: block; }
+
+  /* ── Card ── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07);
+  }
+
+  h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; }
+  p.sub { color: var(--gray); font-size: .9rem; margin-bottom: 24px; }
+
+  /* ── Form ── */
+  label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+  input[type=text], select, textarea {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 1rem; outline: none; transition: border .15s;
+  }
+  input[type=text]:focus, select:focus, textarea:focus { border-color: var(--blue); }
+  textarea { resize: vertical; min-height: 64px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 20px; border-radius: 8px; font-size: 1rem; font-weight: 600;
+    border: none; cursor: pointer; transition: opacity .15s, transform .1s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-gray    { background: var(--light); color: var(--text); }
+  .btn-icon    { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 1.1rem; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ── Progress ── */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-text { font-size: .85rem; color: var(--gray); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 6px; background: var(--light); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width .3s; }
+
+  /* ── Audio player ── */
+  .audio-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--light); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 24px;
+  }
+  .play-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    border: none; cursor: pointer; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background .15s;
+  }
+  .play-btn:hover { background: #2563eb; }
+  .play-btn.playing { background: var(--gray); }
+  .play-label { font-size: .85rem; color: var(--gray); }
+
+  /* ── Target word ── */
+  .target-block { text-align: center; margin-bottom: 28px; }
+  .target-word  { font-size: 2.8rem; font-weight: 800; letter-spacing: .04em; }
+  .target-phone { font-size: 1.1rem; color: var(--gray); margin-top: 4px; font-family: monospace; }
+  .app-score-row { font-size: .8rem; color: var(--gray); margin-top: 8px; }
+  .app-score-row .app-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 99px;
+    font-weight: 600; font-size: .75rem; margin-left: 4px;
+  }
+  .badge-correct   { background: #dcfce7; color: #16a34a; }
+  .badge-ambiguous { background: #fef9c3; color: #ca8a04; }
+  .badge-incorrect { background: #fee2e2; color: #dc2626; }
+
+  /* ── Label buttons ── */
+  .label-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .label-btn {
+    padding: 16px 8px; border-radius: var(--radius);
+    border: 2px solid transparent; background: var(--light);
+    cursor: pointer; font-size: .95rem; font-weight: 700;
+    transition: all .15s; text-align: center;
+  }
+  .label-btn .key-hint { display: block; font-size: .7rem; font-weight: 400; opacity: .6; margin-top: 4px; }
+  .label-btn.correct   { border-color: var(--green);  background: #f0fdf4; color: #15803d; }
+  .label-btn.ambiguous { border-color: var(--yellow); background: #fffbeb; color: #b45309; }
+  .label-btn.incorrect { border-color: var(--red);    background: #fef2f2; color: #b91c1c; }
+  .label-btn:hover { opacity: .85; }
+  .label-btn.selected { box-shadow: 0 0 0 3px currentColor; }
+
+  /* ── Error code + notes ── */
+  .extras { margin-bottom: 24px; }
+  .extras summary { cursor: pointer; font-size: .85rem; color: var(--gray); margin-bottom: 10px; }
+
+  /* ── Nav row ── */
+  .nav-row { display: flex; justify-content: space-between; align-items: center; }
+
+  /* ── Done screen ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+  .stat-box { background: var(--light); border-radius: 10px; padding: 16px; text-align: center; }
+  .stat-num  { font-size: 2rem; font-weight: 800; }
+  .stat-lbl  { font-size: .8rem; color: var(--gray); margin-top: 2px; }
+  .stat-box.c .stat-num { color: var(--green); }
+  .stat-box.a .stat-num { color: var(--yellow); }
+  .stat-box.i .stat-num { color: var(--red); }
+
+  .blind-toggle { font-size: .8rem; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+  .blind-toggle input { accent-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- ── Screen 1: Setup ── -->
+<div id="screen-setup" class="screen active">
+  <div class="card">
+    <h1>🎙️ Art-İ SLP Etiketleme</h1>
+    <p class="sub">Ses kliplerine doğru / şüpheli / yanlış etiketi verin. Veriler yalnızca cihazınızda saklanır.</p>
+
+    <div class="form-group">
+      <label for="slp-id">SLP Kimliği (ad / kod)</label>
+      <input type="text" id="slp-id" placeholder="ör. SLP_01">
+    </div>
+
+    <div class="form-group">
+      <label for="manifest-file">Manifest JSON dosyası</label>
+      <input type="file" id="manifest-file" accept=".json" style="padding:6px 0; border:none;">
+      <p style="font-size:.78rem;color:var(--gray);margin-top:4px;">
+        Format: <code>[{id, audio_url, target_word, target_phone, age_band, app_label?, app_score?}]</code>
+      </p>
+    </div>
+
+    <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+      <label class="blind-toggle" style="margin:0;cursor:pointer;">
+        <input type="checkbox" id="blind-mode"> Kör mod (uygulama skorunu gizle)
+      </label>
+    </div>
+
+    <button class="btn btn-primary" id="btn-start" style="width:100%;padding:14px;">Başla</button>
+    <p id="setup-error" style="color:var(--red);font-size:.85rem;margin-top:10px;display:none;"></p>
+  </div>
+</div>
+
+<!-- ── Screen 2: Labeling ── -->
+<div id="screen-label" class="screen">
+  <div class="progress-wrap">
+    <div class="progress-text">
+      <span id="prog-text">0 / 0</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="card">
+    <!-- Audio -->
+    <div class="audio-row">
+      <button class="play-btn" id="play-btn" title="Oynat (Space)">▶</button>
+      <div>
+        <div style="font-weight:600;font-size:.9rem;">Ses kaydı</div>
+        <div class="play-label">Space tuşu ile tekrar dinleyebilirsiniz</div>
+      </div>
+    </div>
+
+    <!-- Target -->
+    <div class="target-block">
+      <div class="target-word" id="target-word">—</div>
+      <div class="target-phone" id="target-phone"></div>
+      <div class="app-score-row" id="app-score-row" style="display:none;">
+        Uygulama: <span class="app-badge" id="app-badge"></span>
+        <span id="app-score-val"></span>
+      </div>
+    </div>
+
+    <!-- Label buttons -->
+    <div class="label-row">
+      <button class="label-btn correct"   data-label="correct"   id="btn-correct">
+        ✓ Doğru <span class="key-hint">[ 1 ]</span>
+      </button>
+      <button class="label-btn ambiguous" data-label="ambiguous" id="btn-ambiguous">
+        ~ Şüpheli <span class="key-hint">[ 2 ]</span>
+      </button>
+      <button class="label-btn incorrect" data-label="incorrect" id="btn-incorrect">
+        ✗ Yanlış <span class="key-hint">[ 3 ]</span>
+      </button>
+    </div>
+
+    <!-- Optional extras -->
+    <div class="extras">
+      <details>
+        <summary>▸ Hata kodu ve not (isteğe bağlı)</summary>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <label for="error-code">Hata kodu</label>
+            <select id="error-code">
+              <option value="">— seçiniz —</option>
+              <option value="substitution">substitution — ses değişimi</option>
+              <option value="omission">omission — ses atlanması</option>
+              <option value="distortion">distortion — çarpık/bozuk ses</option>
+              <option value="cluster_simpl">cluster_simpl — hece basitleştirme</option>
+              <option value="prosody">prosody — vurgu/ritim</option>
+            </select>
+          </div>
+          <div>
+            <label for="notes">Not</label>
+            <textarea id="notes" placeholder="Serbest not..."></textarea>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-row">
+      <button class="btn btn-gray btn-icon" id="btn-prev" title="Önceki">←</button>
+      <span id="item-id" style="font-size:.8rem;color:var(--gray)"></span>
+      <button class="btn btn-primary" id="btn-next">İleri →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Screen 3: Done ── -->
+<div id="screen-done" class="screen">
+  <div class="card">
+    <h1>✅ Etiketleme Tamamlandı</h1>
+    <p class="sub" id="done-sub"></p>
+
+    <div class="stat-grid">
+      <div class="stat-box c"><div class="stat-num" id="count-correct">0</div><div class="stat-lbl">Doğru</div></div>
+      <div class="stat-box a"><div class="stat-num" id="count-ambiguous">0</div><div class="stat-lbl">Şüpheli</div></div>
+      <div class="stat-box i"><div class="stat-num" id="count-incorrect">0</div><div class="stat-lbl">Yanlış</div></div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button class="btn btn-primary" id="btn-export" style="flex:1;">⬇ CSV İndir</button>
+      <button class="btn btn-gray" id="btn-review" style="flex:1;">← Gözden Geçir</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio-player"></audio>
+<script src="app.js"></script>
+</body>
+</html>

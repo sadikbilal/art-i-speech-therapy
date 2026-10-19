@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+model_cache/
+# shell session log files
+install
+pip
+pytest
+not slow
