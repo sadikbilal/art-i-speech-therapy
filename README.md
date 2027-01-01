@@ -89,9 +89,35 @@ Speech API tests:
 cd services/speech-api && pytest tests/ -m "not slow"
 ```
 
-## Next version
+## Version 2
 
-A rewrite (ART-İ v2) is in progress. It moves to phoneme-level CTC fine-tuning with a G2P front end, ONNX export of the model, and a FastAPI + PostgreSQL backend in place of Firebase.
+ART-İ has since been rewritten (October to December 2026). The code in this repository is the first version, which won ÜNİFEST 2026; the v2 code is in a private team repository.
+
+| Child: exercise map and word practice | Parent: progress and attempt history |
+|:---:|:---:|
+| <img src="docs/images/v2-child.png" width="380" alt="Child exercise map and word practice screens"/> | <img src="docs/images/v2-progress.png" width="380" alt="Progress summary and attempt history screens"/> |
+
+*Screens show demo data.*
+
+**What changed**
+- XLS-R 300M fine-tuned as a 28-phoneme Turkish CTC model, with a G2P front end
+- Scoring focuses on the target sound and names the likely substitution, for example "r" said as "y"
+- int8 ONNX export, so inference runs on CPU
+- FastAPI + PostgreSQL backend in place of Firebase
+
+**Measured results**
+
+| Metric | Result |
+|---|---|
+| Phoneme error rate, zero-shot baseline (2,000 Common Voice TR test clips) | 25.4 % |
+| Phoneme error rate, fine-tuned (full test split, 11,845 clips) | 5.9 % |
+| Phoneme error rate, fine-tuned with noise augmentation (full test split) | 5.7 % |
+| Mispronunciations caught, noise-augmented model (804 recordings) | 99.0 % |
+| False alarms on correct words, same recordings | 2.3 % |
+| Model size, PyTorch → int8 ONNX | 1.2 GB → 339 MB |
+| Median CPU inference, PyTorch → int8 ONNX | 382 ms → 81 ms |
+
+**Limits:** the 804 recordings come from three adult readers making deliberate errors. The model has not been validated on real children's speech yet. In tests with simulated child voices and loud background noise, false alarms rise considerably.
 
 ## My role
 
