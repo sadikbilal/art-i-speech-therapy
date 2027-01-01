@@ -8,7 +8,7 @@ import { ExerciseStackParamList } from '../../navigation/types';
 import { RewardSummaryModal } from '../../components/reward/RewardSummaryModal';
 import { StickerRevealModal } from '../../components/collection/StickerRevealModal';
 import { CutscenePlayerModal } from '../../components/cutscene';
-import { getChapterById } from '../../services/firebase/story';
+import { getChapterById as getStaticChapterById } from '../../data/storyContent';
 import { useStoryStore } from '../../store/storyStore';
 import { getStickersByIds } from '../../data/stickers';
 import { getCutscene } from '../../data/cutscenes';
